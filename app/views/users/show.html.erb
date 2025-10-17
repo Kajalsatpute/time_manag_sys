@@ -1,0 +1,36 @@
+<h1>User</h1>
+<%= @user.name%>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="border p-4">
+      <h2 class="text-center mb-4">Add Work Log</h2>
+
+      <%= form_with(model: [@user, @user.work_logs.build], local: true) do |form| %>
+        <div class="form-group mb-4">
+          <%= form.label :date %>
+          <%= form.datetime_field :date, class: "form-control" %>
+        </div>
+
+        <div class="form-group mb-4">
+          <%= form.label :hours %>
+          <%= form.text_field :hours, class: "form-control" %>
+        </div>
+
+        <div class="form-group mb-4">
+          <%= form.label :note %>
+          <%= form.text_field :note, class: "form-control" %>
+        </div>
+
+        <div class="form-group mb-4">
+          <%= form.label :user_id %>
+          <%= form.select :user_id, options_for_select(User.all.map { |c| [c.name, c.id] }), prompt: "Choose a user", class: "form-control" %>
+        </div>
+        <%= form.submit "Create Work", class: "btn btn-primary" %>
+        <div class="text-center mb-4">
+          <%= link_to 'Back', users_path, class: "btn btn-secondary mr-2" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>User List</h1>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Preferred_Working_Hour_Per_Day</th>
+        <th>Show</th>
+        <th>List_of_work_log<th>
+      </tr>
+    </thead>
+
+    <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.id %></td>
+        <td><%= user.name %></td>
+        <td><%= user.preferred_working_hour_per_day %></td>
+        <td><%= link_to 'Show', user_path(user.id), class: "btn btn-primary ml-2" %></td>
+        <td><%= link_to 'List Work Log', user_work_logs_path(user.id), class: "btn btn-primary ml-2" %></td>
+      </tr>
+    <% end %>    
+    </tbody>
+  </table>
+  <br>
+  <%= link_to 'Create Work Log', new_user_path, class: "btn btn-primary ml-2" %>
+</div>

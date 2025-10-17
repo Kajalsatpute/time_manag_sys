@@ -1,0 +1,27 @@
+<div class="container">
+  <h1>WorkLog List</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Date</th>
+        <th>Hours</th>
+        <th>Note</th>
+        <th>User_id</th>
+      </tr>
+    </thead>
+    <tbody>
+    <% @work_logs.each do |work_log| %>
+      <tr>
+        <td><%= work_log.id %></td>
+        <td><%= work_log.date %></td>
+        <td><%= work_log.hours %></td>
+        <td><%= work_log.note %></td>
+        <% user = User.find(work_log.user_id)%>
+        <td><%= "#{work_log.user_id} #{user}" %></td>
+      </tr>
+    <% end %>    
+    </tbody>
+  </table>
+  <br>
+</div>
